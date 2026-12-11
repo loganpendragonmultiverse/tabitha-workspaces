@@ -109,12 +109,13 @@ const escapeHtml = (s: string): string =>
 export const exportCollectionLinks = (
   collection: Collection,
   ids: string[] | undefined,
-  format: 'markdown' | 'bookmarks',
+  format: 'markdown' | 'bookmarks' | 'text',
 ): string => {
   const tabs = selectedSavedTabs(collection, ids).filter(
     (t) => /^https?:/.test(t.url) && isRestorableUrl(t.url),
   );
   if (!tabs.length) throw new Error('No HTTP or HTTPS links are available to export.');
+  if (format === 'text') return tabs.map((tab) => tab.url).join('\n') + '\n';
   if (format === 'markdown')
     return (
       '# ' +
