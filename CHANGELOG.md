@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Filter saved tabs by pinned state or exact duplicate URL in Collection tools.
+- Sort the displayed collection by full URL without changing the stored tab order.
 - Invert the selection among matching saved tabs while preserving selections outside the current filter.
 - Download selected or all collection URLs as a plain-text file, one URL per line.
 
