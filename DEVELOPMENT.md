@@ -4,6 +4,13 @@ Tabitha Workspaces is a maintained, cross-browser successor to
 [robkam/Tabitha](https://github.com/robkam/Tabitha). It is an independent rebuild, not an
 official continuation endorsed by the original author.
 
+## Version 1.19 collection tools
+
+Collection filters and URL sorting affect the displayed rows. Selection inversion changes the
+matching rows and retains selections outside the filter. Plain-text export writes one HTTP(S) URL
+per line using the existing private-export confirmation. These features use the existing library
+schema and browser permissions.
+
 ## Version 1 scope
 
 - One local-first library shared by the dashboard, popup, and background worker.
