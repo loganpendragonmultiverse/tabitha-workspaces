@@ -60,7 +60,7 @@ export function WorkspaceTools({
       setBusy(false);
     }
   };
-  const exportLinks = (format: 'markdown' | 'bookmarks') => {
+  const exportLinks = (format: 'markdown' | 'bookmarks' | 'text') => {
     if (!collection) return;
     if (
       !confirm(
@@ -70,12 +70,16 @@ export function WorkspaceTools({
       return;
     try {
       const content = exportCollectionLinks(collection, ids.length ? ids : undefined, format);
-      const url = URL.createObjectURL(
-        new Blob([content], { type: format === 'markdown' ? 'text/markdown' : 'text/html' }),
-      );
+      const fileTypes = {
+        markdown: { extension: 'md', type: 'text/markdown' },
+        bookmarks: { extension: 'html', type: 'text/html' },
+        text: { extension: 'txt', type: 'text/plain' },
+      };
+      const fileType = fileTypes[format];
+      const url = URL.createObjectURL(new Blob([content], { type: fileType.type }));
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'tabitha-collection.' + (format === 'markdown' ? 'md' : 'html');
+      a.download = 'tabitha-collection.' + fileType.extension;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       setMessage('Exported links. Notes, settings and sync credentials are excluded.');
@@ -142,6 +146,20 @@ export function WorkspaceTools({
               onClick={() => setSelected([...new Set([...ids, ...rows.map((t) => t.id)])])}
             >
               Select matching
+            </button>
+            <button
+              class="button ghost"
+              disabled={!rows.length}
+              onClick={() => {
+                const next = new Set(ids);
+                for (const row of rows) {
+                  if (next.has(row.id)) next.delete(row.id);
+                  else next.add(row.id);
+                }
+                setSelected([...next]);
+              }}
+            >
+              Invert matching selection
             </button>
             <button class="button ghost" onClick={() => setSelected([])}>
               Clear selection
@@ -269,6 +287,9 @@ export function WorkspaceTools({
             </button>
             <button class="button ghost" onClick={() => exportLinks('bookmarks')}>
               Export {ids.length ? 'selected' : 'all'} as bookmarks
+            </button>
+            <button class="button ghost" onClick={() => exportLinks('text')}>
+              Export {ids.length ? 'selected' : 'all'} as plain-text URLs
             </button>
           </div>
         </>

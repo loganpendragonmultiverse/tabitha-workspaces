@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Invert the selection among matching saved tabs while preserving selections outside the current filter.
+- Download selected or all collection URLs as a plain-text file, one URL per line.
+
 ## 1.18.0 - 2026-11-23
 
 - Reorder saved tabs within a collection or place them precisely in another collection using a row or card as the drop target.

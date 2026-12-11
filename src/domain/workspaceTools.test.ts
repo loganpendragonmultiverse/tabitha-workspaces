@@ -77,6 +77,15 @@ describe('collection tools', () => {
     expect(availableCollections(state, w.id)).toEqual([]);
     expect(() => copyCollection(state, collection.id, w.id, collection.updatedAt)).toThrow();
   });
+  it('exports only selected URLs in a plain-text file', () => {
+    const { collection } = fixture();
+    expect(exportCollectionLinks(collection, [collection.tabs[1]!.id], 'text')).toBe(
+      'https://a.test\n',
+    );
+    expect(exportCollectionLinks(collection, undefined, 'text')).toBe(
+      'https://b.test/?token=private\nhttps://a.test\n',
+    );
+  });
   it('exports safe bookmark markup and Markdown with no notes or credentials', () => {
     const { collection } = fixture();
     const html = exportCollectionLinks(collection, undefined, 'bookmarks');
