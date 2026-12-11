@@ -9,8 +9,8 @@ This project is a maintained, independent successor inspired by the discontinued
 
 ## Download
 
-- [Download Tabitha Workspaces 1.18.0 for Chrome and Chromium](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/download/v1.18.0/tabitha-workspaces-1.18.0-chrome.zip)
-- [Download Tabitha Workspaces 1.18.0 for Firefox](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/download/v1.18.0/tabitha-workspaces-1.18.0-firefox.zip)
+- [Download Tabitha Workspaces 1.19.0 for Chrome and Chromium](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/download/v1.19.0/tabitha-workspaces-1.19.0-chrome.zip)
+- [Download Tabitha Workspaces 1.19.0 for Firefox](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/download/v1.19.0/tabitha-workspaces-1.19.0-firefox.zip)
 - [View the latest release and release notes](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/latest)
 
 After downloading, follow the short browser-specific steps in
@@ -21,7 +21,9 @@ After downloading, follow the short browser-specific steps in
 - Add explicit date-format preferences and reviewed repair with Undo for older generated collection names.
 - Add saved-tab search, display sorting, batch selection, and selected-tab restoration.
 - Add collection duplication and cross-workspace copies with fresh IDs and stale-source guards.
-- Add Markdown and bookmark HTML link exports that exclude notes, settings, and sync credentials.
+- Filter saved tabs by pinned status or exact duplicate URL and sort them by full URL without rewriting saved order.
+- Invert the selection within the current filter while keeping selections outside that filter.
+- Export collection links as Markdown, bookmark HTML, or plain-text URLs.
 - Keep library schema 3, encrypted folders, WebDAV conflict handling, and existing full-library exports compatible.
 - Uses top-level folders as isolated containers for one or more workspaces.
 - Optionally password-protects any top-level folder with PBKDF2-derived AES-256-GCM encryption.
@@ -136,8 +138,8 @@ Production output:
 
 - `.output/chrome-mv3/`
 - `.output/firefox-mv3/`
-- `.output/tabitha-workspaces-1.18.0-chrome.zip`
-- `.output/tabitha-workspaces-1.18.0-firefox.zip`
+- `.output/tabitha-workspaces-1.19.0-chrome.zip`
+- `.output/tabitha-workspaces-1.19.0-firefox.zip`
 
 ## Architecture
 

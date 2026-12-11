@@ -35,6 +35,13 @@ action from collection and tab search results. Keep workspace/collection merge a
 other-window capture in the regression pass.
 Store review and signing occur separately from the GitHub release.
 
+## Version 1.19.0: collection tools
+
+Verify that pin and exact duplicate URL filters work with text search and domain filtering. Verify
+that full-URL sorting leaves saved order intact and inverting a filtered selection keeps hidden
+selections. Export a selected subset and the entire collection as plain text, then check that each
+file contains one HTTP(S) URL per line and no notes or settings.
+
 ## Version 1.12.0: reviewed improvements
 
 Add reviewed duplicate-URL merges, private diagnostic summaries and interrupted-sync safeguards.

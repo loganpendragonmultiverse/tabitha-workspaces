@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.19.0 - 2026-12-10
 
 - Filter saved tabs by pinned state or exact duplicate URL in Collection tools.
 - Sort the displayed collection by full URL without changing the stored tab order.
 - Invert the selection among matching saved tabs while preserving selections outside the current filter.
 - Download selected or all collection URLs as a plain-text file, one URL per line.
+
+- Update the `cross-spawn` and `minimatch` development dependencies.
 
 ## 1.18.0 - 2026-11-23
 
