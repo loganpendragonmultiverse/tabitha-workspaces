@@ -3,7 +3,8 @@ import { insertCollectionAtTop } from './collectionOrder';
 import { isRestorableUrl } from './library';
 import type { Collection, LibraryState, SavedTab } from './types';
 
-export type TabSort = 'saved' | 'title' | 'domain';
+export type TabSort = 'saved' | 'title' | 'domain' | 'url';
+export type TabFilter = 'all' | 'pinned' | 'unpinned' | 'duplicates';
 export const availableCollections = (state: LibraryState, workspaceId: string): Collection[] => {
   const workspace = state.workspaces.find((w) => w.id === workspaceId && !w.trashedAt);
   const folder = state.folders.find(
@@ -25,20 +26,38 @@ export const filterSavedTabs = (
   query: string,
   sort: TabSort = 'saved',
   exactDomain = '',
+  filter: TabFilter = 'all',
 ): SavedTab[] => {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const urlCounts = new Map<string, number>();
+  if (filter === 'duplicates') {
+    for (const tab of tabs) urlCounts.set(tab.url, (urlCounts.get(tab.url) ?? 0) + 1);
+  }
+  const matchesFilter = (tab: SavedTab): boolean => {
+    switch (filter) {
+      case 'pinned':
+        return tab.pinned === true;
+      case 'unpinned':
+        return !tab.pinned;
+      case 'duplicates':
+        return (urlCounts.get(tab.url) ?? 0) > 1;
+      default:
+        return true;
+    }
+  };
   const result = tabs.filter(
     (t) =>
+      matchesFilter(t) &&
       (!exactDomain || domain(t.url) === exactDomain) &&
       words.every((w) => (t.title + ' ' + t.url).toLowerCase().includes(w)),
   );
-  return [...result].sort((a, b) =>
-    sort === 'saved'
-      ? a.order - b.order
-      : (sort === 'domain'
-          ? domain(a.url).localeCompare(domain(b.url))
-          : a.title.localeCompare(b.title)) || a.order - b.order,
-  );
+  const sortValue = {
+    saved: () => '',
+    title: (tab: SavedTab) => tab.title,
+    domain: (tab: SavedTab) => domain(tab.url),
+    url: (tab: SavedTab) => tab.url,
+  }[sort];
+  return result.sort((a, b) => sortValue(a).localeCompare(sortValue(b)) || a.order - b.order);
 };
 export const selectedSavedTabs = (collection: Collection, ids?: string[]): SavedTab[] => {
   if (ids === undefined) return [...collection.tabs].sort((a, b) => a.order - b.order);

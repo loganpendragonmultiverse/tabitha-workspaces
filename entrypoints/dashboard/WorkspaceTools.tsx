@@ -9,6 +9,7 @@ import {
   copyCollection,
   exportCollectionLinks,
   filterSavedTabs,
+  type TabFilter,
   type TabSort,
 } from '../../src/domain/workspaceTools';
 import type { LibraryState } from '../../src/domain/types';
@@ -27,6 +28,7 @@ export function WorkspaceTools({
   const [collectionId, setCollectionId] = useState('');
   const [query, setQuery] = useState('');
   const [exactDomain, setExactDomain] = useState('');
+  const [filter, setFilter] = useState<TabFilter>('all');
   const [undo, setUndo] = useState<TabRemovalUndo | null>(null);
   const [sort, setSort] = useState<TabSort>('saved');
   const [selected, setSelected] = useState<string[]>([]);
@@ -38,13 +40,14 @@ export function WorkspaceTools({
     setSelected([]);
     setQuery('');
     setExactDomain('');
+    setFilter('all');
     setUndo(null);
     setDestination(workspaceId);
     setMessage('');
   }, [workspaceId]);
   const collections = availableCollections(library, workspaceId);
   const collection = collections.find((c) => c.id === collectionId);
-  const rows = collection ? filterSavedTabs(collection.tabs, query, sort, exactDomain) : [];
+  const rows = collection ? filterSavedTabs(collection.tabs, query, sort, exactDomain, filter) : [];
   const ids = selected.filter((id) => collection?.tabs.some((t) => t.id === id));
   const destinations = library.workspaces.filter(
     (w) =>
@@ -103,6 +106,7 @@ export function WorkspaceTools({
             setSelected([]);
             setQuery('');
             setExactDomain('');
+            setFilter('all');
             setUndo(null);
             setMessage('');
           }}
@@ -132,11 +136,24 @@ export function WorkspaceTools({
               </select>
             </label>
             <label>
+              Show saved tabs
+              <select
+                value={filter}
+                onChange={(e) => setFilter(e.currentTarget.value as TabFilter)}
+              >
+                <option value="all">All tabs</option>
+                <option value="pinned">Pinned tabs</option>
+                <option value="unpinned">Unpinned tabs</option>
+                <option value="duplicates">Exact duplicate URLs</option>
+              </select>
+            </label>
+            <label>
               Display order
               <select value={sort} onChange={(e) => setSort(e.currentTarget.value as TabSort)}>
                 <option value="saved">Saved order</option>
                 <option value="title">Title</option>
                 <option value="domain">Domain</option>
+                <option value="url">Full URL</option>
               </select>
             </label>
           </div>

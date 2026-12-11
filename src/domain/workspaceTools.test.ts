@@ -42,6 +42,34 @@ describe('collection tools', () => {
     expect(() => selectedSavedTabs(collection, [])).toThrow();
     expect(() => selectedSavedTabs(collection, ['missing'])).toThrow();
   });
+  it('filters pinned and unpinned tabs and sorts by the complete URL without changing saved order', () => {
+    const { collection } = fixture();
+    expect(filterSavedTabs(collection.tabs, '', 'saved', '', 'pinned')).toEqual([
+      collection.tabs[0],
+    ]);
+    expect(filterSavedTabs(collection.tabs, '', 'saved', '', 'unpinned')).toEqual([
+      collection.tabs[1],
+    ]);
+    expect(filterSavedTabs(collection.tabs, '', 'url').map((tab) => tab.id)).toEqual([
+      collection.tabs[1]?.id,
+      collection.tabs[0]?.id,
+    ]);
+    expect(collection.tabs[0]?.pinned).toBe(true);
+  });
+  it('finds exact duplicate URLs across the collection before applying text and domain filters', () => {
+    const { collection } = fixture();
+    const [original, other] = collection.tabs;
+    const duplicate = { ...original!, id: 'duplicate', title: 'Second occurrence', order: 2 };
+    const differentUrl = {
+      ...duplicate,
+      id: 'different-query',
+      url: 'https://b.test/?token=other',
+    };
+    const tabs = [original!, other!, duplicate, differentUrl];
+    expect(filterSavedTabs(tabs, '', 'saved', '', 'duplicates')).toEqual([original, duplicate]);
+    expect(filterSavedTabs(tabs, 'second', 'saved', 'b.test', 'duplicates')).toEqual([duplicate]);
+    expect(filterSavedTabs(tabs, 'second', 'saved', 'a.test', 'duplicates')).toEqual([]);
+  });
   it('creates independent copies, preserving metadata and originals', () => {
     const { state, collection, w } = fixture();
     const original = structuredClone(state);
