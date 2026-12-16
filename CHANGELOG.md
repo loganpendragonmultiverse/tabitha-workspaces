@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.19.1 - 2026-12-16
+
+- Update Preact to 11.3.0 and rebuild the Chrome and Firefox packages with TypeScript 6 and patched minimatch and semver dependencies.
+
 ## 1.19.0 - 2026-12-10
 
 - Filter saved tabs by pinned state or exact duplicate URL in Collection tools.

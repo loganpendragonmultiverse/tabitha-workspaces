@@ -9,8 +9,8 @@ This project is a maintained, independent successor inspired by the discontinued
 
 ## Download
 
-- [Download Tabitha Workspaces 1.19.0 for Chrome and Chromium](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/download/v1.19.0/tabitha-workspaces-1.19.0-chrome.zip)
-- [Download Tabitha Workspaces 1.19.0 for Firefox](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/download/v1.19.0/tabitha-workspaces-1.19.0-firefox.zip)
+- [Download Tabitha Workspaces 1.19.1 for Chrome and Chromium](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/download/v1.19.1/tabitha-workspaces-1.19.1-chrome.zip)
+- [Download Tabitha Workspaces 1.19.1 for Firefox](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/download/v1.19.1/tabitha-workspaces-1.19.1-firefox.zip)
 - [View the latest release and release notes](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/latest)
 
 After downloading, follow the short browser-specific steps in
@@ -138,8 +138,8 @@ Production output:
 
 - `.output/chrome-mv3/`
 - `.output/firefox-mv3/`
-- `.output/tabitha-workspaces-1.19.0-chrome.zip`
-- `.output/tabitha-workspaces-1.19.0-firefox.zip`
+- `.output/tabitha-workspaces-1.19.1-chrome.zip`
+- `.output/tabitha-workspaces-1.19.1-firefox.zip`
 
 ## Architecture
 
@@ -235,3 +235,7 @@ Settings → Cross-browser cloud sync → **Review both copies (read-only)** use
 ## Build dependency fixes (1.17.1)
 
 Update sharp to 0.35.5 and source-map-js to 1.2.2 for published security fixes in the development toolchain. Extension behavior, permissions and the library schema are unchanged. The full development audit still reports other advisories, including node-forge through the Firefox tooling; see [SECURITY.md](SECURITY.md). These updates do not establish that a released extension was compromised.
+
+## Release 1.19.1
+
+Update Preact to 11.3.0 and rebuild the Chrome and Firefox packages with TypeScript 6 and patched minimatch and semver dependencies.
