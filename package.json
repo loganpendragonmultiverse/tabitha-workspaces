@@ -57,6 +57,9 @@
     "addons-linter@10.8.0": {
       "image-size": "2.0.4"
     },
-    "css-what": "8.1.0"
+    "css-what": "8.1.0",
+    "multimatch": {
+      "minimatch": "11.0.13"
+    }
   }
 }
