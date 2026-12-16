@@ -158,3 +158,7 @@ Release validation: 100 automated tests, Chromium/Firefox builds, manifest check
 ## 1.17.1 build dependency maintenance
 
 Only sharp and its platform packages, source-map-js, release metadata and advisory documentation change. Keep Node requirements, runtime dependencies, extension code, permissions and library schema unchanged. Run a clean npm ci, the full validation suite, and both full and shipped audits. Node-forge has no published patched version in the reviewed dependency path; do not replace it with a stub or claim it fixed.
+
+## 1.19.1 verification
+
+Run npm run validate on Node 24, then check both packaged manifests against the tag and retain the source ZIP.
