@@ -1,6 +1,10 @@
 version: 2
 updates:
   - package-ecosystem: npm
+    # Keep the compiler within the peer range supported by typescript-eslint.
+    ignore:
+      - dependency-name: typescript
+        versions: ['>=7.0.0 <8.0.0']
     directory: /
     schedule:
       interval: weekly
