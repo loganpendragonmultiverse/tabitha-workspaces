@@ -162,3 +162,7 @@ Only sharp and its platform packages, source-map-js, release metadata and adviso
 ## 1.19.1 verification
 
 Run npm run validate on Node 24, then check both packaged manifests against the tag and retain the source ZIP.
+
+## Recovery tools
+
+Collection reconciliation operates on stored copies with unchanged non-collection data. It requires a matching WebDAV fingerprint and a strong ETag. A concurrent edit after a remote write can leave two distinct copies requiring another review.

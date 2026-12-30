@@ -219,3 +219,14 @@ export const reviewWebDavSnapshot = async (
   await assertRestoreSnapshotUnchanged(started, await readLocal());
   return review;
 };
+
+export async function uploadReviewed(
+  config: CloudSyncConfig,
+  merged: LibraryState,
+  expected: LibraryState,
+) {
+  const remote = await download(config);
+  if (!remote || !remote.etag || remote.fingerprint !== (await libraryFingerprint(expected)))
+    throw Error('A matching strong WebDAV ETag is required. Review the copies again.');
+  return upload(config, merged, remote);
+}

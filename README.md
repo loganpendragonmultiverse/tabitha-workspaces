@@ -239,3 +239,7 @@ Update sharp to 0.35.5 and source-map-js to 1.2.2 for published security fixes i
 ## Release 1.19.1
 
 Update Preact to 11.3.0 and rebuild the Chrome and Firefox packages with TypeScript 6 and patched minimatch and semver dependencies.
+
+## Recovery tools
+
+On Overview, expand Restore windows, checkpoints and WebDAV conflicts. Preview one collection, choose a group size of 1–100 and reopen a group. Preview again to recover remaining tabs. Only HTTP(S) destinations are eligible. Pinned status is shown in the preview.

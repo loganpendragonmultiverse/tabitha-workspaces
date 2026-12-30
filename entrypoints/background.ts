@@ -1,3 +1,6 @@
+import { savePoint } from '../src/storage/checkpoints';
+import { combineCopies } from '../src/sync/recovery';
+import { uploadReviewed, libraryFingerprint } from '../src/sync/webdav';
 import { selectedSavedTabs, availableCollections } from '../src/domain/workspaceTools';
 import { browser } from 'wxt/browser';
 import type { BackgroundRequest, BackgroundResponse, LiveTab } from '../src/browser/messages';
@@ -128,6 +131,7 @@ const restoreCollection = async (
   collectionId: string,
   forceNewWindow = false,
   tabIds?: string[],
+  reviewed?: string,
 ): Promise<string> => {
   const state = await getLibrary();
   const collection = state.collections.find((item) => item.id === collectionId && !item.trashedAt);
@@ -136,11 +140,13 @@ const restoreCollection = async (
     !availableCollections(state, collection.workspaceId).some((c) => c.id === collectionId)
   )
     throw new Error('That collection is unavailable or locked.');
+  if (reviewed && reviewed !== JSON.stringify(collection))
+    throw Error('Saved window changed. Preview it again.');
   const current = await browser.tabs.query({});
   const plan = createRestorePlan(
     selectedSavedTabs(collection, tabIds),
     current.flatMap((tab) => (tab.url ? [tab.url] : [])),
-    state.settings.deduplicateOnRestore,
+    Boolean(reviewed) || state.settings.deduplicateOnRestore,
   );
   if (plan.urls.length === 0) {
     return plan.skippedDuplicates > 0
@@ -362,6 +368,7 @@ export default defineBackground(() => {
                 request.collectionId,
                 request.newWindow,
                 request.tabIds,
+                request.reviewed,
               ),
             };
           case 'open-url':
@@ -380,6 +387,52 @@ export default defineBackground(() => {
               config = await getCloudSyncConfig();
             }
             return { ok: true, syncConfig: publicCloudSyncConfig(config), message };
+          }
+          case 'preview-recovery':
+          case 'apply-recovery': {
+            if (syncInProgress) throw Error('Sync already in progress.');
+            syncInProgress = true;
+            try {
+              const config = await getCloudSyncConfig();
+              const current = await getStoredLibrary();
+              if (request.type === 'preview-recovery') {
+                const result = await synchronizeWebDav(config, current, 'download');
+                return { ok: true, library: result.library };
+              }
+              await assertRestoreSnapshotUnchanged(request.local, current);
+              const remote = request.remote;
+              const outside = (copy: typeof current) => ({
+                ...copy,
+                revision: 0,
+                updatedAt: 0,
+                collections: [],
+              });
+              if (
+                (await libraryFingerprint(outside(current))) !==
+                (await libraryFingerprint(outside(remote)))
+              )
+                throw Error(
+                  'The copies differ outside collections. Keep both backups and resolve those changes first.',
+                );
+              const merged = combineCopies(current, remote, request.chosen);
+              await savePoint('Before WebDAV reconciliation', current);
+              await assertRestoreSnapshotUnchanged(current, await getStoredLibrary());
+              const etag = await uploadReviewed(config, merged, remote);
+              await assertRestoreSnapshotUnchanged(current, await getStoredLibrary());
+              await replaceStoredLibrary(merged);
+              const updated = {
+                ...config,
+                lastSyncedAt: Date.now(),
+                lastSyncedFingerprint: await libraryFingerprint(merged),
+                lastError: null,
+              };
+              if (etag) updated.lastRemoteEtag = etag;
+              else delete updated.lastRemoteEtag;
+              await setCloudSyncConfig(updated);
+              return { ok: true };
+            } finally {
+              syncInProgress = false;
+            }
           }
           case 'review-cloud-sync': {
             if (syncInProgress) throw new Error('A sync or review is already in progress.');

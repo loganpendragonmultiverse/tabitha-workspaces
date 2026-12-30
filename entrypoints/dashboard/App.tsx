@@ -1,3 +1,4 @@
+import { Recovery } from './Recovery';
 import type { SyncReview } from '../../src/sync/conflictReview';
 import { WorkspaceTools } from './WorkspaceTools';
 import { DatePreferences } from './DatePreferences';
@@ -912,6 +913,11 @@ export function App() {
         <div class="content">
           {view === 'overview' && (
             <>
+              <Recovery
+                key={selectedWorkspaceId}
+                library={library}
+                workspaceId={selectedWorkspaceId}
+              />
               <WorkspaceTools
                 key={selectedWorkspaceId}
                 library={library}
