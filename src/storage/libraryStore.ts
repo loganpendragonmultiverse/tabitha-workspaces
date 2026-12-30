@@ -1,3 +1,4 @@
+import { clearHistory } from './checkpoints';
 import { browser } from 'wxt/browser';
 import { storage } from 'wxt/utils/storage';
 import { createDefaultState } from '../domain/defaults';
@@ -144,6 +145,7 @@ export const protectFolder = async (
   if (password.length < 10) throw new Error('Use a password with at least 10 characters.');
   const folder = state.folders.find((item) => item.id === folderId);
   if (!folder || folder.protection) throw new Error('That folder cannot be protected.');
+  await clearHistory();
   const salt = randomSalt();
   const key = await deriveFolderKey(password, salt);
   await setSessionKey(folderId, await exportFolderKey(key));

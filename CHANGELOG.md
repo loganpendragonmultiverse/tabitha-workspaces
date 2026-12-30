@@ -223,3 +223,7 @@ Validation: `npm run validate` and `npm audit --omit=dev`.
 - Added versioned import/export, internal note links and backlinks, drag-and-drop ordering, and
   appearance preferences.
 - Added separate Manifest V3 Chromium and Firefox builds with no external data collection.
+
+## Recovery tools
+
+Preview restore groups, reconcile WebDAV collections and keep five named local checkpoints.

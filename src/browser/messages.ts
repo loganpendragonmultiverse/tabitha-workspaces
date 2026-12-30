@@ -20,7 +20,15 @@ export type BackgroundRequest =
       automatic?: boolean;
     }
   | { type: 'capture-active-link'; workspaceId?: string }
-  | { type: 'restore-collection'; collectionId: string; newWindow?: boolean; tabIds?: string[] }
+  | {
+      type: 'restore-collection';
+      collectionId: string;
+      newWindow?: boolean;
+      tabIds?: string[];
+      reviewed?: string;
+    }
+  | { type: 'preview-recovery' }
+  | { type: 'apply-recovery'; local: LibraryState; remote: LibraryState; chosen: string[] }
   | { type: 'open-url'; url: string }
   | { type: 'get-live-tabs' }
   | { type: 'get-cloud-sync-config' }

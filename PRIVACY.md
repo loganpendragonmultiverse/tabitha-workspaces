@@ -32,3 +32,7 @@ information. Security-sensitive reports should follow [SECURITY.md](SECURITY.md)
 ## Favicon recovery in 1.13
 
 Chromium requests the favicon permission and uses the browser favicon endpoint for missing saved icons. Firefox checks matching currently open tabs. No external favicon lookup service is added; unavailable icons retain a letter placeholder. See https://developer.chrome.com/docs/extensions/how-to/ui/favicons for the Chromium API.
+
+## Recovery tools
+
+The five most recent local recovery points retain prior library data, including deleted items, until cleared or rotated. Names are local and visible. Clear history to remove those copies. Protecting a folder clears checkpoint history.

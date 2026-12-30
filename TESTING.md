@@ -87,3 +87,7 @@ Validation: npm run validate and npm audit --omit=dev. Installed Chromium accept
 ## Read-only sync-review acceptance
 
 Compare identical, changed and one-sided entities without names, URLs, note text, IDs, credentials or vault ciphertext in the summary. Require exactly one GET, no PUT and no local/config writes; test missing/truncated/error responses and concurrent local edits. Verify the Settings comparison table, dismissal, and existing backup/confirmed-download controls in both browsers. No real provider acceptance is claimed from mocked HTTP fixtures.
+
+## Recovery tools
+
+In two profiles edit different collections. Compare, select one remote collection, review order and save. Verify that a changed ETag blocks upload. Test rollback, locked folders and reopening a group with duplicate and restricted destinations.
