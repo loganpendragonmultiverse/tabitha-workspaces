@@ -6,7 +6,8 @@
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
     "strict": true,
-    "types": ["node", "vitest/globals"]
+    "types": ["node", "vitest/globals"],
+    "allowJs": true
   },
-  "include": ["**/*.ts", "**/*.tsx", ".wxt/**/*.ts"]
+  "include": ["**/*.ts", "**/*.tsx", ".wxt/**/*.ts", "tools/domutils-compat/index.js"]
 }
