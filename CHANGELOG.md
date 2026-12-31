@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.20.0 - 2026-12-30
+
+- Preview one saved window, see duplicate and restricted destinations, then restore groups of up to 100 tabs.
+- Keep five local checkpoints and compare local and remote WebDAV collections before applying a choice. A mismatched ETag or non-collection change stops the merge.
+
 ## 1.19.1 - 2026-12-16
 
 - Update Preact to 11.3.0 and rebuild the Chrome and Firefox packages with TypeScript 6 and patched minimatch and semver dependencies.
@@ -223,7 +228,3 @@ Validation: `npm run validate` and `npm audit --omit=dev`.
 - Added versioned import/export, internal note links and backlinks, drag-and-drop ordering, and
   appearance preferences.
 - Added separate Manifest V3 Chromium and Firefox builds with no external data collection.
-
-## Recovery tools
-
-Preview restore groups, reconcile WebDAV collections and keep five named local checkpoints.

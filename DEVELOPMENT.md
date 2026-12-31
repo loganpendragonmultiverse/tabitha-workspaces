@@ -166,3 +166,7 @@ Run npm run validate on Node 24, then check both packaged manifests against the 
 ## Recovery tools
 
 Collection reconciliation operates on stored copies with unchanged non-collection data. It requires a matching WebDAV fingerprint and a strong ETag. A concurrent edit after a remote write can leave two distinct copies requiring another review.
+
+## 1.20.0 verification
+
+Open Overview and expand Restore windows, checkpoints and WebDAV conflicts. Save a named point before reorganizing. Checkpoints retain earlier local data until cleared or rotated. Review requires a WebDAV server with strong ETags. A live two-device sync and browser store submission are outside the automated checks.
