@@ -7,10 +7,18 @@ without requiring an account or transmitting browsing data.
 This project is a maintained, independent successor inspired by the discontinued
 [robkam/Tabitha](https://github.com/robkam/Tabitha). See [NOTICE.md](NOTICE.md) for attribution.
 
+## 1.20.0 · Restore previews and WebDAV recovery
+
+Preview one saved window, see duplicate and restricted destinations, then restore groups of up to 100 tabs. Keep five local checkpoints and compare local and remote WebDAV collections before applying a choice. A mismatched ETag or non-collection change stops the merge.
+
+Open Overview and expand Restore windows, checkpoints and WebDAV conflicts. Save a named point before reorganizing.
+
+Checkpoints retain earlier local data until cleared or rotated. Review requires a WebDAV server with strong ETags. A live two-device sync and browser store submission are outside the automated checks.
+
 ## Download
 
-- [Download Tabitha Workspaces 1.19.1 for Chrome and Chromium](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/download/v1.19.1/tabitha-workspaces-1.19.1-chrome.zip)
-- [Download Tabitha Workspaces 1.19.1 for Firefox](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/download/v1.19.1/tabitha-workspaces-1.19.1-firefox.zip)
+- [Download Tabitha Workspaces 1.20.0 for Chrome and Chromium](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/download/v1.20.0/tabitha-workspaces-1.20.0-chrome.zip)
+- [Download Tabitha Workspaces 1.20.0 for Firefox](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/download/v1.20.0/tabitha-workspaces-1.20.0-firefox.zip)
 - [View the latest release and release notes](https://github.com/loganpendragonmultiverse/tabitha-workspaces/releases/latest)
 
 After downloading, follow the short browser-specific steps in
@@ -138,8 +146,8 @@ Production output:
 
 - `.output/chrome-mv3/`
 - `.output/firefox-mv3/`
-- `.output/tabitha-workspaces-1.19.1-chrome.zip`
-- `.output/tabitha-workspaces-1.19.1-firefox.zip`
+- `.output/tabitha-workspaces-1.20.0-chrome.zip`
+- `.output/tabitha-workspaces-1.20.0-firefox.zip`
 
 ## Architecture
 
